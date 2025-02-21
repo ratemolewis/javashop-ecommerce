@@ -1,0 +1,22 @@
+# IDE-specific files
+.project
+.settings/
+.idea/
+*.iml
+
+# Maven build output
+target/
+*.class
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# Logs & temp files
+*.log
+*.tmp
+
+# Eclipse/IntelliJ metadata
+.classpath
+y
+
