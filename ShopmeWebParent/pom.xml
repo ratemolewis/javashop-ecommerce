@@ -6,7 +6,7 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>2.5.5</version>  <!-- ✅ Supports Java 15 -->
+        <version>2.7.18</version>  <!-- ✅ Supports Java 15 -->
         <relativePath/>
     </parent>
 
@@ -26,6 +26,7 @@
     <modules>
     	<module>ShopmeBackEnd</module>
     	<module>ShopmeFrontEnd</module>
+    	
     </modules>
 
     <dependencies>
@@ -39,16 +40,33 @@
             <artifactId>spring-boot-starter-thymeleaf</artifactId>
         </dependency>
         
+         <!-- ✅ Hibernate 5.x (For `javax.persistence.*` support) -->
+        <dependency>
+            <groupId>org.hibernate</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>5.6.15.Final</version> <!-- ✅ Last Hibernate version that supports `javax.persistence.*` -->
+        </dependency>
+        
+         <!-- MySQL Connector -->
+    <dependency>
+        <groupId>mysql</groupId>
+        <artifactId>mysql-connector-java</artifactId>
+        <version>8.0.32</version> <!-- Add the version explicitly -->
+    </dependency>
+        
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
         
         <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-thymeleaf</artifactId>
-        </dependency>
-
+        
+    <groupId>mysql</groupId>
+    <artifactId>mysql-connector-java</artifactId>
+    <scope>runtime</scope>
+    <version>8.0.32</version>
+    </dependency>
+        
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
@@ -66,10 +84,16 @@
             <artifactId>jquery</artifactId>
             <version>3.4.1</version>
         </dependency>
-        
-        <dependency>
+
+		<dependency>
             <groupId>org.webjars</groupId>
             <artifactId>webjars-locator-core</artifactId>
+        </dependency>
+        
+        <dependency>
+        	<groupId>com.shopme</groupId>
+			<artifactId>ShopmeCommon</artifactId>
+			<version>0.0.1-SNAPSHOT</version>
         </dependency>
     </dependencies>
 
