@@ -44,7 +44,7 @@ public class UserController {
 		service.save(user);
 		System.out.println("userController"+user);
 		
-		redirectAttributes.addFlashAttribute("message", "The user has been saved successfully.");
+		redirectAttributes.addFlashAttribute("message", "✅The user has been saved successfully.");
 		return "redirect:/users";
 	}
 	
