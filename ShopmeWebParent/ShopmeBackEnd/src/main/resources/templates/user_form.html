@@ -4,7 +4,7 @@
 <meta http-equiv="Content-type" content='text/html; charset=UTF-8'>
 <meta name='viewport'
 	content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
-<title>Home - Shopme Admin</title>
+<title>[[${pageTitle}]]</title>
 
 <link rel="stylesheet" type="text/css"
 	th:href="@{/webjars/bootstrap/css/bootstrap.min.css}" />
@@ -53,11 +53,12 @@
 
 		<!-- Header -->
 		<div class="mt-4">
-			<h2>Manage all Users | Create New User</h2>
+			<h2>Manage all Users | [[${pageTitle}]]</h2>
 		</div>
 		<form th:action="@{/users/save}" method="post"
 			style="max-width: 700px; margin: 0 auto" th:object="${user}"
 			action="" onsubmit="return checkEmailUnique(this);">
+			<input type="hidden" th:field="*{id}"/>
 			<div class="border border-secondary roumded p-3">
 				<div class="form-group row">
 					<label class="col-sm-4 col-form-label">E-mail:</label>
@@ -83,8 +84,10 @@
 				<div class="form-group row">
 					<label class="col-sm-4 col-form-label">Password:</label>
 					<div class="col-sm-8">
-						<input type="password" class="form-control" th:field="*{password}"
+						<input th:if="${user.id == null}" type="password" class="form-control" th:field="*{password}"
 							required minlength="8" maxlength="20" />
+						<input th:if="${user.id != null}" type="password" class="form-control" th:field="*{password}"
+							 minlength="8" maxlength="20" />
 					</div>
 				</div>
 
@@ -105,37 +108,38 @@
 				<div class="form-group row">
 					<label class="col-sm-4 col-form-label">Enabled:</label>
 					<div class="col-sm-8">
-						<input type="checkbox" th:field="*{enabled}"/>
+						<input type="checkbox" th:field="*{enabled}" />
 					</div>
 				</div>
-				
+
 				<div class="text-center">
 					<input type="submit" value="Save" class="btn btn-primary m-3" /> 
-					<input type="button" value="Cancel" class="btn btn-secondary" id="buttonCancel"/>
+					<input type="button" value="Cancel" class="btn btn-secondary"
+						id="buttonCancel" />
 				</div>
 			</div>
 		</form>
-		
+
 		<div class="modal fade text-center" id="modalDialog">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h4 class="modal-title" id="modalTitle">Warning</h4>
-                <button type="button" class="close" data-dismiss="modal">&times;</button>
-            </div>  
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h4 class="modal-title" id="modalTitle">Warning</h4>
+						<button type="button" class="close" data-dismiss="modal">&times;</button>
+					</div>
 
-            <div class="modal-body">
-                <span id="modalBody"></span>
-            </div>
+					<div class="modal-body">
+						<span id="modalBody"></span>
+					</div>
 
-            <div class="modal-footer">
-                <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
-            </div>
-        </div>
-    </div>
-</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
+					</div>
+				</div>
+			</div>
+		</div>
 
-		
+
 		<!-- Footer -->
 		<div class="mt-4 text-center">
 			<p>&copy; Shopme Control Panel - All Rights Reserved</p>
@@ -149,13 +153,14 @@
 			});
 		});
 		
-		function checkEmailUnique(event, form){
-			event.preventDefault();  // Stops default form submission
+		function checkEmailUnique( form){
+			//event.preventDefault();  // Stops default form submission
 			
 			url = "[[@{/users/check_email}]]";
 			userEmail = $("#email").val();
+			userId = $("#id").val();
 			csrfValue = $("input[name='_csrf']").val();
-			params = {email:userEmail, _csrf:csrfValue};
+			params = {id:userId, email:userEmail, _csrf:csrfValue};
 			
 			
 			$.post(url, params, function(response){
@@ -170,7 +175,7 @@
 			}).fail(function(){
 				showModalDialog("\u{1F534} Critical Error!", "could not connect to the server");
 			});
-			
+			return false;
 		}
 		
 		function showModalDialog(title, message){

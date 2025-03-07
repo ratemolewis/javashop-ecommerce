@@ -1,6 +1,7 @@
 package com.shopme.admin.user;
 
 import java.util.List;
+import java.util.NoSuchElementException;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -32,9 +33,21 @@ public class UserService {
 	}
 
 	public void save(User user) {
-		System.out.println("Userservice"+ user);
+		boolean isUpdatinguser = (user.getId() != null);
 		
+		if(isUpdatinguser) {
+			User existingUser = userRepo.findById(user.getId()).get();
+			
+			if(user.getPassword().isEmpty()) {
+				user.setPassword(existingUser.getPassword());
+			}else {
+				encodePassword(user);
+			}
+			
+		}else {
 		encodePassword(user);
+		}
+		
 		userRepo.save(user);
 		
 	}
@@ -44,9 +57,30 @@ public class UserService {
 		user.setPassword(encodedPassword);
 	}
 	
-	public boolean isEmailUnique(String email) {
+	public boolean isEmailUnique(Integer id, String email) {
 		User userByEmail = userRepo.getUserByEmail(email);
+		if(userByEmail == null) return true;
+		      //false
+		boolean isCreatingNew = (id == null);
 		
-		return userByEmail == null;
+		if(isCreatingNew) {
+			if(userByEmail != null) return false;
+		}else {
+			if(userByEmail.getId() != id) {
+				return false;
+			}
+			
+		}
+		
+		return true;
+	}
+
+	public User get(Integer id) throws UserNotFoundException {
+		try {
+		return userRepo.findById(id).get();
+		} catch(NoSuchElementException ex) {
+			throw new UserNotFoundException("Could not find any user with ID" + id);
+		}
+		
 	}
     }
