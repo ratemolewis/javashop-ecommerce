@@ -107,4 +107,17 @@ public class UserRepositoryTests {
 		assertThat(countById).isNotNull().isGreaterThan(0);
 	}
 	
+	@Test
+	public void testUpdatDisabledStatus() {
+		Integer id = 5;
+		
+		repo.updateEnabledStatus(id, false);
+	}
+	
+	@Test
+	public void testUpdatEnabledStatus() {
+		Integer id = 5;
+				
+		repo.updateEnabledStatus(id, true);
+	}
 }
