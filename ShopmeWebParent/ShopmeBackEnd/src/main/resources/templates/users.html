@@ -70,7 +70,12 @@
             <tbody>
                 <tr th:each="user:${ListUsers}">
                     <td>[[${user.id}]]</td>
-                    <td><span class="fas fa-portrait fa-3x icon-silver"></span></td>
+                    <td>
+                    <span th:if="${user.photo == null}" class="fas fa-portrait fa-3x icon-silver"></span>
+                    <img th:if="${user.photo != null}" alt="preview" th:src="@{${user.photosImagePath}}" style="width:100px">
+
+
+                    </td>
                     <td>[[${user.email}]]</td>
                     <td>[[${user.firstName}]]</td>
                     <td>[[${user.lastName}]]</td>
