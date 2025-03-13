@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.StringUtils;
@@ -18,6 +19,8 @@ import com.shopme.admin.FileUploadUtil;
 import com.shopme.common.entity.Role;
 import com.shopme.common.entity.User;
 
+
+
 @Controller
 public class UserController {
 
@@ -25,9 +28,37 @@ public class UserController {
 	private UserService service;
 
 	@GetMapping("/users")
-	public String listAll(Model model) {
-		List<User> listUsers = service.listAll();
+	public String listFirstPage(Model model) {
+//		List<User> listUsers = service.listAll();
+//		model.addAttribute("ListUsers", listUsers);
+//		return "users";
+		
+		return listByPage(1,model);
+		
+	}
+	
+	@GetMapping("/users/page/{pageNum}")
+	public String listByPage(@PathVariable(name = "pageNum") int pageNum, Model model) {
+		Page<User> page = service.listByPage(pageNum);
+		List<User> listUsers = page.getContent();
+//		
+//		System.out.println("Page number = " + pageNum);
+//		System.out.println("Page Total elemtnts = " + page.getTotalElements());
+//		System.out.println("Page total = " + page.getTotalPages());
+		
+		Long startCount = (long) ((pageNum - 1) * UserService.USER_PER_PAGE + 1);
+		long endCount = startCount + (UserService.USER_PER_PAGE - 1);
+		if(endCount > page.getTotalElements()) {
+			endCount = page.getTotalElements();
+		}
+		
+		model.addAttribute("currentPage", pageNum);
+		model.addAttribute("totalPages", page.getTotalPages());
+		model.addAttribute("startCount", startCount);
+		model.addAttribute("endCount", endCount);
+		model.addAttribute("totalItems", page.getTotalElements());
 		model.addAttribute("ListUsers", listUsers);
+		
 		return "users";
 	}
 
@@ -60,7 +91,7 @@ public class UserController {
 		
 		FileUploadUtil.saveFile(uploadDir, fileName, multipartFile);
 		} else {
-			if(user.getPhoto() == null) user.setPhoto(null);
+			if(user.getPhoto().isEmpty()) user.setPhoto(null);
 			service.save(user);
 		}
 		redirectAttributes.addFlashAttribute("message", "✅The user has been saved successfully.");
