@@ -1,6 +1,7 @@
 package com.shopme.admin.user;
 
-import java.awt.print.Pageable;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.PageRequest;
 import java.util.List;
 import java.util.NoSuchElementException;
 
@@ -36,13 +37,18 @@ public class UserService {
 		return (List<User>) userRepo.findAll();
 	}
 	
-	public Page<User> listByPage(int pageNum, String sortField, String sortDir){
+	public Page<User> listByPage(int pageNum, String sortField, String sortDir, String keyword){
 		Sort sort = Sort.by(sortField);
 		
 		sort = sortDir.equals("asc") ? sort.ascending() : sort.descending();
-		//Pageable pageable = (Pageable) PageRequest.of(pageNum - 1, USER_PER_PAGE);
-		//return userRepo.findAll(pageable);
-		return userRepo.findAll(PageRequest.of(pageNum -1, USER_PER_PAGE, sort));
+		Pageable pageable = (Pageable) PageRequest.of(pageNum - 1, USER_PER_PAGE,sort);
+		if(keyword != null) {
+			return userRepo.findAll("%" + keyword + "%", pageable);
+		}
+	    return userRepo.findAll(pageable);
+		
+		
+		//return userRepo.findAll(PageRequest.of(pageNum -1, USER_PER_PAGE, sort));
 	}
 	
 	public List<Role> listRoles(){

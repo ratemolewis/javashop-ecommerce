@@ -2,7 +2,8 @@ package com.shopme.admin.user;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import java.awt.print.Pageable;
+import org.springframework.data.domain.Pageable;
+
 
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -144,5 +145,23 @@ public class UserRepositoryTests {
 		
 
 		
+	}
+	
+	@Test
+	public void testSearchUsers() {
+		String keyword = "bruce";
+		
+		int pageNumber = 0;
+		int pageSise = 4;
+	    Pageable pageable = (Pageable) PageRequest.of(pageNumber, pageSise);
+		
+		//Page<User> pageable = repo.findAll(PageRequest.of(pageNumber, pageSise));
+		Page<User> page = repo.findAll(keyword, pageable);
+		
+		List<User> listUsers = page.getContent();
+		
+		listUsers.forEach(user -> System.out.println(user));
+		
+		assertThat(listUsers.size()).isGreaterThan(0);
 	}
 }

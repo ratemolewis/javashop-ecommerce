@@ -34,18 +34,19 @@ public class UserController {
 //		model.addAttribute("ListUsers", listUsers);
 //		return "users";
 		
-		return listByPage(1,model,"firstName","asc");
+		return listByPage(1,model,"firstName","asc", null);
 		
 	}
 	
 	@GetMapping("/users/page/{pageNum}")
 	public String listByPage(@PathVariable(name = "pageNum") int pageNum, Model model,
-			@Param("sortField") String sortField, @Param("sortDir") String sortDir
+			@Param("sortField") String sortField, @Param("sortDir") String sortDir,
+			@Param("keyword") String keyword
 			) {
 		//System.out.println("Sort Field"+ sortField);
 		//System.out.println("Sort order"+ sortDir);
 		
-		Page<User> page = service.listByPage(pageNum, sortField, sortDir);
+		Page<User> page = service.listByPage(pageNum, sortField, sortDir, keyword);
 		List<User> listUsers = page.getContent();
 //		
 //		System.out.println("Page number = " + pageNum);
@@ -69,6 +70,7 @@ public class UserController {
 		model.addAttribute("sortDir", sortDir);
 		model.addAttribute("sortField", sortField);
 		model.addAttribute("reverseSortDir", reverseSortDir);
+		model.addAttribute("keyword",keyword);
 		
 		return "users";
 	}
