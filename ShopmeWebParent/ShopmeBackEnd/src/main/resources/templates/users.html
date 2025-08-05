@@ -57,6 +57,8 @@
 		<div class="mt-4">
 			<h2>Manage all Users</h2>
 			<a th:href="@{/users/new}">Create New User</a>
+			&nbsp;|&nbsp;
+			<a th:href="@{/users/export/csv}">Export to CSV</a>
 		</div>
 
 		<div th:if="${message != null}"

@@ -39,6 +39,12 @@
     <artifactId>ShopmeCommon</artifactId>
     <version>0.0.1-SNAPSHOT</version> <!-- Replace with actual version -->
 </dependency>
+
+<dependency>
+  <groupId>net.sf.supercsv</groupId>
+  <artifactId>super-csv</artifactId>
+  <version>2.4.0</version>
+</dependency>
 	
 	</dependencies>
 
