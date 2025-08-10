@@ -147,6 +147,10 @@ public class User {
 	    System.out.println("************************* "   + this.id + "/" + this.photo); // Debugging
 	    return "/user-photos/" + this.id + "/" + this.photo;
 	}
+	@Transient
+	public String getFullName() {
+		return firstName + " " + lastName;
+	}
 
 }
 
