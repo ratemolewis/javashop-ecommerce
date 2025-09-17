@@ -57,11 +57,27 @@ public class Category {
 		this.parent =  parent;
 	}
 	
-	public Category(Integer id2, String name2) {
-		this.Id=id2;
-		this.name=name2;
+//	public Category(Integer id2, String name2) {
+//		this.Id=id2;
+//		this.name=name2;
+//	}
+	
+	public static Category copyIdAndName(Category category) {
+		Category newCategory =  new Category();
+		newCategory.setName(category.getName());
+		newCategory.setId(category.getId());
+		
+		return newCategory;
 	}
 
+	public static Category copyIdAndName(Integer id, String name) {
+		Category newCategory =  new Category();
+		newCategory.setName(name);
+		newCategory.setId(id);
+		
+		return newCategory;
+	}
+	
 	public Integer getId() {
 		return this.Id;
 	}

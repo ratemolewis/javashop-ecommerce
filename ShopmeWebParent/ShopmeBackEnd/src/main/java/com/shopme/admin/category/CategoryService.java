@@ -20,18 +20,24 @@ public class CategoryService {
 		return  (List<Category>) repo.findAll();
 	}
 	
+	public Category save(Category category) {
+		return repo.save(category);
+	}
+	
 	public List<Category> listCategoriesUsedInForm(){
 		List<Category> categoriesUsedInForm = new ArrayList<>();
 		Iterable<Category> categoriesInDB = repo.findAll();
 		
 		 for (Category category : categoriesInDB) {
 		        if (category.getParent() == null) {
-		        	categoriesUsedInForm.add(new Category(category.getName()));
+		        	categoriesUsedInForm.add(Category.copyIdAndName(category));
 		            
 		            Set<Category> children = category.getChildren();
+		            
 		            for (Category subCategory : children) {
 		                String name ="--" + subCategory.getName();
-		                categoriesUsedInForm.add(new Category(name));
+		                categoriesUsedInForm.add(Category.copyIdAndName(subCategory.getId(), name));
+		                
 		                listChildren(categoriesUsedInForm,subCategory, 1);
 		            }
 		        }
@@ -46,18 +52,19 @@ public class CategoryService {
 	    
 
 	    for (Category subCategory : children) {
-	        String prefix = "";
+	        String name = "";
 	        for (int i = 0; i < newSubLevel; i++) {
-	            prefix += "--";
+	            name += "--";
 	        }
-	        String name = prefix + subCategory.getName();
-	        categoriesUsedInForm.add(copyCategory(subCategory, name));
+	        name += subCategory.getName();
+//	        categoriesUsedInForm.add(copyCategory(subCategory, name));
+	        categoriesUsedInForm.add(Category.copyIdAndName(subCategory.getId(), name));
 	        listChildren(categoriesUsedInForm, subCategory, newSubLevel);
 	    }
 	}
 	
-	private Category copyCategory(Category category, String name) {
-	    Category copy = new Category(category.getId(), name);
-	    return copy;
-	}
+//	private Category copyCategory(Category category, String name) {
+//	    Category copy = new Category(category.getId(), name);
+//	    return copy;
+//	}
 }
