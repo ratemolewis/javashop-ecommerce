@@ -57,10 +57,15 @@ public class Category {
 		this.parent =  parent;
 	}
 	
-	public Integer getId() {
-		return Id;
+	public Category(Integer id2, String name2) {
+		this.Id=id2;
+		this.name=name2;
 	}
 
+	public Integer getId() {
+		return this.Id;
+	}
+	
 	public void setId(Integer id) {
 		Id = id;
 	}
