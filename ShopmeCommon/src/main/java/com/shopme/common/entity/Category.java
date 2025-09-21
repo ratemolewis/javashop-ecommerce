@@ -155,6 +155,7 @@ public class Category {
 	
 	@Transient
 	public String getImagePath() {
+		if(this.Id == null) return  "/images/image-thumbnail.png";
 		return "/category-images/" + this.Id +  "/" + this.image;
 	}
 

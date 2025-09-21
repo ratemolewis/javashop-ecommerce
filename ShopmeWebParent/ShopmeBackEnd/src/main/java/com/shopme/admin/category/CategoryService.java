@@ -1,4 +1,5 @@
 package com.shopme.admin.category;
+import java.util.NoSuchElementException;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -108,4 +109,12 @@ public class CategoryService {
 //	    Category copy = new Category(category.getId(), name);
 //	    return copy;
 //	}
+	
+	public Category get(Integer id)  throws CategoryNotFoundException {
+		try {
+		return repo.findById(id).get();
+		} catch(NoSuchElementException ex){
+			throw new CategoryNotFoundException("Could not find any category with ID" + id);
+		}
+	}
 }

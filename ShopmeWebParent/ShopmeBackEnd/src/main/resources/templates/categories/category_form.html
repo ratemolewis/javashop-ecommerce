@@ -53,10 +53,10 @@
 						<input type="hidden" th:field="*{image}" /> 
 						
 						<input type="file"id="fileImage" name="fileImage" accept="image/png, image/jpeg"
-							class="mb-2" required/>
+							class="mb-2" th:required= "${category.imagePath == null}"/>
 						<div class="mt-2">
 							<img id="thumbnail" alt="Image preview"
-								th:src="@{/images/image-thumbnail.png}" />
+								th:src="@{${category.imagePath}}" />
 						</div>
 					</div>
 				</div>
