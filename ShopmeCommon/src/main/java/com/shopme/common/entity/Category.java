@@ -97,6 +97,15 @@ public class Category {
 		return copyCategory;
 	}
 	
+	
+	
+	public Category(Integer id, String name, String alias) {
+		super();
+		Id = id;
+		this.name = name;
+		this.alias = alias;
+	}
+
 	public Integer getId() {
 		return this.Id;
 	}
