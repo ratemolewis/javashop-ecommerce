@@ -18,7 +18,7 @@ import javax.persistence.Table;
 public class Category {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Integer Id;
+	private Integer id;
 	
 	@Column(length = 128, nullable = false, unique = true)
 	private String name;
@@ -50,7 +50,7 @@ public class Category {
 	}
  
 	public Category(Integer Id) {
-		this.Id=Id;
+		this.id=Id;
 	}
 	
 	public Category(String name, Category parent) {
@@ -101,17 +101,17 @@ public class Category {
 	
 	public Category(Integer id, String name, String alias) {
 		super();
-		Id = id;
+		id = id;
 		this.name = name;
 		this.alias = alias;
 	}
 
 	public Integer getId() {
-		return this.Id;
+		return this.id;
 	}
 	
 	public void setId(Integer id) {
-		Id = id;
+		this.id = id;
 	}
 
 	public String getName() {
@@ -164,8 +164,8 @@ public class Category {
 	
 	@Transient
 	public String getImagePath() {
-		if(this.Id == null) return  "/images/image-thumbnail.png";
-		return "/category-images/" + this.Id +  "/" + this.image;
+		if(this.id == null) return  "/images/image-thumbnail.png";
+		return "/category-images/" + this.id +  "/" + this.image;
 	}
 
 }
