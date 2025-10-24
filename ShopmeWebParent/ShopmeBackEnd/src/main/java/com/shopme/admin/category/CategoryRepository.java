@@ -14,11 +14,16 @@ public interface CategoryRepository extends PagingAndSortingRepository<Category,
 	@Query("SELECT c FROM Category c WHERE c.parent.id is NULL")
 	public List<Category> findRootCategories(Sort sort);
 	
+	public Long countById(Integer id);
+	
 	public Category findByName(String name);
 	
 	public Category findByAlias(String name);
 	
-	@Query("UPDATE Category c SET c.enabled = ?2 WHERE c.id=?1")
+	@Query("UPDATE Category c SET c.enabled = ?2 WHERE c.id = ?1")
 	@Modifying
 	public void updateEnabledStatus(Integer id, boolean enabled);
+	
+	//@Query("SELECT COUNT(c) FROM Category c WHERE c.parent_id = ?1")
+	//public Long countByParentId(Integer parentId);
 }

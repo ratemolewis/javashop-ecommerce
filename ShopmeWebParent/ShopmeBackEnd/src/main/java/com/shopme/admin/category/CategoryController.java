@@ -106,4 +106,21 @@ public class CategoryController {
 		
 		return "redirect:/categories";
 	}
+	
+	@GetMapping("/categories/delete/{id}")
+	public String deleteCategory(@PathVariable("id") Integer id, Model moel, RedirectAttributes redirectAttributes) {
+		try {
+			service.delete(id);
+			String categoryDir = "../category-mages/" + id;
+			FileUploadUtil.removeDir(categoryDir);
+			
+			redirectAttributes.addFlashAttribute("message","The Category ID " + id + "has been deleted successfully");
+		} catch (CategoryNotFoundException e) {
+			redirectAttributes.addFlashAttribute("message",e.getMessage());
+		}
+		
+		
+		
+		return "redirect:/categories";
+	}
 }

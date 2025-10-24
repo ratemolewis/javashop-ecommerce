@@ -49,10 +49,14 @@
 		<div th:fragment="category_actions" th:remove="tag"><a
 		class="fas fa-edit fa-2x icon-green"
 		th:href="@{'/categories/edit/' + ${cat.id}}"
-		title="Edit this category"></a> &nbsp; <a
+		title="Edit this category"></a> &nbsp;
+		<th:block th:if="${cat.hasChildren == false}">
+		 <a
 		class="fas fa-trash fa-2x icon-dark link-delete"
-		th:href="@{'/categories/delete/' + ${cat.id}}" th:userId="${cat.id}"
-		title="Disable this category"></a></div>
+		th:href="@{'/categories/delete/' + ${cat.id}}" th:entityId="${cat.id}"
+		title="Delete this category"></a>
+		</th:block>
+		</div>
 
 	<div th:fragment="footer" class="mt-4 text-center m-3">
 		<p>&copy; Shopme Control Panel - All Rights Reserved</p>

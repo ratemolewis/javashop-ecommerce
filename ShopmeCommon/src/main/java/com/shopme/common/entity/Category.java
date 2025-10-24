@@ -1,6 +1,6 @@
 package com.shopme.common.entity;
 
-import java.beans.Transient;
+import javax.persistence.Transient;
 import java.util.HashSet;
 import java.util.Set;
 import javax.persistence.Id;
@@ -16,6 +16,7 @@ import javax.persistence.Table;
 @Entity
 @Table(name = "Categories")
 public class Category {
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private Integer id;
@@ -36,6 +37,7 @@ public class Category {
 	private Category parent;
 	
 	@OneToMany(mappedBy = "parent")
+	//@OneToMany(mappedBy = "parent", fetch = FetchType.EAGER)
 	private Set<Category> children = new HashSet<>();
 
 	
@@ -86,6 +88,8 @@ public class Category {
 		copyCategory.setImage(category.getImage());
 		copyCategory.setAlias(category.getAlias());
 		copyCategory.setEnabled(category.isEnabled());
+		copyCategory.setHasChildren(category.getChildren().size() > 0);
+		
 		
 		return copyCategory;
 	}
@@ -101,7 +105,7 @@ public class Category {
 	
 	public Category(Integer id, String name, String alias) {
 		super();
-		id = id;
+		this.id = id;
 		this.name = name;
 		this.alias = alias;
 	}
@@ -167,5 +171,14 @@ public class Category {
 		if(this.id == null) return  "/images/image-thumbnail.png";
 		return "/category-images/" + this.id +  "/" + this.image;
 	}
+	
+	public boolean isHasChildren() {
+		return hasChildren;
+	}
 
+	public void setHasChildren(boolean hasChildren) {
+		this.hasChildren = hasChildren;
+	}
+	@Transient
+	private boolean hasChildren;
 }

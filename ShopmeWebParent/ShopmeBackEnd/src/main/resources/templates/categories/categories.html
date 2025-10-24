@@ -79,11 +79,24 @@
 			</table>
 		</div>
 
+
+
+		<div th:replace="modal_fragments :: modal_dialog"></div>
 		<div th:replace="fragments :: footer"></div>
 
 
 	</div>
+<script th:src="@{/js/common_list.js}"></script>
+<script type="text/javascript">
+moduleURL = "[[@{/categories}]]";
+$(document).body(function (){
+	$(".link-delete").on("click", function (e){
+		e.preventDefault();
+		showDeleteConfirmModal($(this), 'category');
+	});
+});
 
+</script>
 
 
 </body>

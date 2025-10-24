@@ -1,5 +1,6 @@
 package com.shopme.admin;
 
+import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
@@ -49,5 +50,16 @@ public class FileUploadUtil {
 			LOGGER.error("Could not list directory: " + dirPath);
 			//System.out.println("Could not list directory: " + dirPath);
 		}
+	}
+
+	public static void removeDir(String categoryDir) {
+		cleanDir(categoryDir);
+		try {
+			Files.delete(Paths.get(categoryDir));
+		} catch (IOException e) {
+			LOGGER.error("Could not remove directory " + categoryDir);
+			
+		}
+		
 	}
 }
