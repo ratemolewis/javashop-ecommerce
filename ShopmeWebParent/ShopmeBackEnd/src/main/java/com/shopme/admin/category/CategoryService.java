@@ -11,6 +11,9 @@ import java.util.TreeSet;
 import javax.transaction.Transactional;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
@@ -20,11 +23,12 @@ import com.shopme.common.entity.Category;
 @Service
 @Transactional
 public class CategoryService {
-
+	private static final int ROOT_CATEGORIES_PER_PAGE=4;
 	@Autowired
 	private CategoryRepository repo;
 	
-	public List<Category> listAll(String sortDir){
+	public List<Category> listByPage(CategoryPageInfo categoryPageInfo,
+			int pagNUm, String sortDir){
 		Sort sort = Sort.by("name").ascending();
 		
 		if(sortDir.equals("asc")) {
@@ -33,7 +37,14 @@ public class CategoryService {
 			sort = sort.descending();
 		}
 		
-		List<Category> rootCategories = repo.findRootCategories(sort);
+		Pageable pageAble = PageRequest.of(pagNUm - 1, ROOT_CATEGORIES_PER_PAGE, sort);
+		
+		Page<Category> pageCategories = repo.findRootCategories(pageAble);
+		
+		List<Category> rootCategories = pageCategories.getContent();
+		
+		categoryPageInfo.setTotalElements(pageCategories.getTotalElements());
+		categoryPageInfo.setTotalPages(pageCategories.getTotalPages());
 		
 		return listHierarchicalCategories(rootCategories, sortDir);
 	}

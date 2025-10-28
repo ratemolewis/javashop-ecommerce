@@ -51,7 +51,7 @@
 						<th>ID</th>
 						<th>Category Image</th>
 						<th>
-						<a class="text-white" th:href="@{'/categories?sortDir=' + ${reverseSortDir}}">Category Name</a>
+						<a class="text-white" th:href="@{'/categories/page/' +${pageNum} + '?sortDir=' + ${reverseSortDir}}">Category Name</a>
 							<span th:class="${reverseSortDir == 'desc' ? 'fas fa-sort-up' : 'fas fa-sort-down'}"
 		class="text-white"></span>	
 						</th>
@@ -80,7 +80,7 @@
 		</div>
 
 
-
+		<div th:replace="fragments :: pagination('/categories','top-level categories')"></div>
 		<div th:replace="modal_fragments :: modal_dialog"></div>
 		<div th:replace="fragments :: footer"></div>
 
