@@ -54,6 +54,14 @@ public class UserController {
 			) {
 		//System.out.println("Sort Field"+ sortField);
 		//System.out.println("Sort order"+ sortDir);
+		 // ✅ Set default values when null or empty
+	    if (sortField == null || sortField.isEmpty()) {
+	        sortField = "firstName";  // or "id" or "email" — must exist in User entity
+	    }
+
+	    if (sortDir == null || sortDir.isEmpty()) {
+	        sortDir = "asc";
+	    }
 		
 		Page<User> page = service.listByPage(pageNum, sortField, sortDir, keyword);
 		List<User> listUsers = page.getContent();

@@ -23,12 +23,12 @@ import com.shopme.common.entity.Category;
 @Service
 @Transactional
 public class CategoryService {
-	private static final int ROOT_CATEGORIES_PER_PAGE=4;
+	public static final int ROOT_CATEGORIES_PER_PAGE=4;
 	@Autowired
 	private CategoryRepository repo;
 	
 	public List<Category> listByPage(CategoryPageInfo categoryPageInfo,
-			int pagNUm, String sortDir){
+			int pagNUm, String sortDir, String keyword){
 		Sort sort = Sort.by("name").ascending();
 		
 		if(sortDir.equals("asc")) {
@@ -39,14 +39,30 @@ public class CategoryService {
 		
 		Pageable pageAble = PageRequest.of(pagNUm - 1, ROOT_CATEGORIES_PER_PAGE, sort);
 		
-		Page<Category> pageCategories = repo.findRootCategories(pageAble);
+		Page<Category> pageCategories = null;
+		
+		if(keyword != null && !keyword.isEmpty()) {
+			 pageCategories = repo.search(keyword, pageAble);
+		}else {
+			 pageCategories = repo.findRootCategories(pageAble);
+		}
+		
+		
 		
 		List<Category> rootCategories = pageCategories.getContent();
 		
 		categoryPageInfo.setTotalElements(pageCategories.getTotalElements());
 		categoryPageInfo.setTotalPages(pageCategories.getTotalPages());
 		
-		return listHierarchicalCategories(rootCategories, sortDir);
+		if(keyword != null && !keyword.isEmpty()) {
+			List<Category> searchResult = pageCategories.getContent();
+			for(Category category : searchResult) {
+				category.setHasChildren(category.getChildren().size() > 0);
+			}
+			return  searchResult;
+		 }else {
+			return listHierarchicalCategories(rootCategories, sortDir);
+		}
 	}
 	
 	private List<Category> listHierarchicalCategories(List<Category> rootCategories, String sortDir){
