@@ -3,6 +3,9 @@ package com.shopme.admin.category;
 import java.io.IOException;
 import java.util.List;
 
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletResponse;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Controller;
@@ -134,7 +137,8 @@ public class CategoryController {
 	}
 	
 	@GetMapping("/categories/delete/{id}")
-	public String deleteCategory(@PathVariable("id") Integer id, Model moel, RedirectAttributes redirectAttributes) {
+	public String deleteCategory(@PathVariable("id") Integer id, Model moel,
+			RedirectAttributes redirectAttributes) {
 		try {
 			service.delete(id);
 			String categoryDir = "../category-mages/" + id;
@@ -151,4 +155,10 @@ public class CategoryController {
 	}
 	
 	
+	@GetMapping("/categories/export/csv")
+	public void exportToCSV(HttpServletResponse response) throws IOException {
+		List<Category> listCategories = service.listCategoriesUsedInForm();
+		CategoryCSVExporter exporter = new CategoryCSVExporter();
+		exporter.export(listCategories, response);
+	}
 }
