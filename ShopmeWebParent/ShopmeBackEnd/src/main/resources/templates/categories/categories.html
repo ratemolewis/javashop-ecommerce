@@ -36,7 +36,14 @@
 						<th>ID</th>
 						<th>Category Image</th>
 						<th>
-						<a class="text-white" th:href="@{/categories/page/{pageNum}(pageNum=${pageNum}, sortDir=${reverseSortDir}, keyword=${keyword})}">Category Name</a>
+			<a class="text-white"
+   th:href="${keyword} != null ?
+            @{|/categories/page/${currentPage}?sortDir=${reverseSortDir}&keyword=${keyword}|} :
+            @{|/categories/page/${currentPage}?sortDir=${reverseSortDir}|}">
+   Category Name
+</a>
+
+
 							<span th:class="${reverseSortDir == 'desc' ? 'fas fa-sort-up' : 'fas fa-sort-down'}"
 		class="text-white"></span>	
 						</th>
