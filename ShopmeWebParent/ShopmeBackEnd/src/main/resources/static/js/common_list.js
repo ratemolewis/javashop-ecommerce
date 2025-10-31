@@ -1,5 +1,5 @@
 function clearFilter(){
-   window.location =  modeuleURL;
+   window.location =  moduleURL;
 }
 
 function showDeleteConfirmModal( link, entityName){
