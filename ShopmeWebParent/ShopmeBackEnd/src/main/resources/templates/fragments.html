@@ -27,15 +27,17 @@
 		th:href="@{'/users/' + ${cat.id} + '/enabled/true'}"
 		title="Enable this user"></a></div>-->
 		
-	<div th:fragment="category_status" th:remove="tag"><a
-		th:if="${cat.enabled == true}"
+	<div th:fragment="status(enabled,entityName,entityURL)" th:remove="tag"><a
+		th:if="${enabled == true}"
 		class="fas fa-check-circle fa-2x icon-green"
-		th:href="@{'/categories/' + ${cat.id} + '/enabled/false'}"
-		title="Disable this user"></a> 
-		<a th:if="${cat.enabled == false}"
+		
+		th:href="@{${entityURL} + '/enabled/false'}"
+		th:title="'Disable this ' + ${entityName}"></a> 
+		<a 
+		th:if="${enabled == false}"
 		class="fas fa-times-circle fa-2x icon-enabled"
-		th:href="@{'/categories/' + ${cat.id} + '/enabled/true'}"
-		title="Enable this Category"></a></div>
+		th:href="@{${entityURL} + '/enabled/true'}"
+		th:title="'Enable this ' + ${entityName}"></a></div> 
 
 	<!-- ✅ Actions fragment 
 	<div th:fragment="category_actions(cat)"><a
@@ -46,7 +48,23 @@
 		th:href="@{'/users/delete/' + ${cat.id}}" th:userId="${cat.id}"
 		title="Delete this category"></a></div> -->
 		
-		<div th:fragment="category_actions" th:remove="tag"><a
+		<div th:fragment="edit(entityName, entityURL)" th:remove="tag"><a
+		class="fas fa-edit fa-2x icon-green"
+		th:href="@{${entityURL}}"
+		th:title="'Edit this ' + ${entityName}"></a> 
+		</div>
+		
+		<div th:fragment="delete(entityName, entityId, deleteURL, visible)" th:remove="tag">
+
+		<th:block th:if="${visible}">
+		 <a
+		class="fas fa-trash fa-2x icon-dark link-delete"
+		th:href="@{${deleteURL}}" th:entityId="${entityId}"
+		th:title="'Delete this ' + ${entityName}"></a>
+		</th:block>
+		</div>
+		
+		<!--<div th:fragment="category_actions" th:remove="tag"><a
 		class="fas fa-edit fa-2x icon-green"
 		th:href="@{'/categories/edit/' + ${cat.id}}"
 		title="Edit this category"></a> &nbsp;
@@ -56,15 +74,15 @@
 		th:href="@{'/categories/delete/' + ${cat.id}}" th:entityId="${cat.id}"
 		title="Delete this category"></a>
 		</th:block>
-		</div>
+		</div>-->
 
 	<div th:fragment="footer" class="mt-4 text-center m-3">
 		<p>&copy; Shopme Control Panel - All Rights Reserved</p>
 	</div>
 
-	<th th:fragment="column_link(fieldName, ColumnLabel, removeTag)"
+	<th th:fragment="column_link(moduleURL,fieldName, ColumnLabel, removeTag)"
 		th:remove="${removeTag}"><a class="text-white"
-		th:href="@{'/users/page/' + ${currentPage} + '?sortField='+ ${fieldName} +'&sortDir=' + ${sortField != fieldName ? sortDir : reverseSortDir} + ${keyword != null ? '&keyword=' + keyword : ''} }">
+		th:href="@{${moduleURL} + '/page/' + ${currentPage} + '?sortField='+ ${fieldName} +'&sortDir=' + ${sortField != fieldName ? sortDir : reverseSortDir} + ${keyword != null ? '&keyword=' + keyword : ''} }">
 			[[${ColumnLabel}]] </a> <span th:if="${sortField == fieldName}"
 		th:class="${sortDir == 'asc' ? 'fas fa-sort-up' : 'fas fa-sort-down'}"
 		class="text-white"></span></th>
@@ -135,7 +153,7 @@
 		</div>
 		</div>
 		
-		<div th:fragment="search_form(moduleURL)">
+		<div th:fragment="search_form_and_message(moduleURL)">
 			<form th:action="@{${moduleURL}}" class="form-inline m-3">
 
 				Filter:&nbsp; <input type="search" name="keyword"
@@ -150,6 +168,9 @@
 					<i class="fas fa-eraser"></i>
 				</button>
 			</form>
+			
+			<div th:if="${message != null}"
+			class="alert alert-success text-center">[[${message}]]</div>
 		</div>
 	
 </body>

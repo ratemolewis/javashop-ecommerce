@@ -21,12 +21,12 @@
 
 		</div>
 
-		<div th:if="${message != null}"
-			class="alert alert-success text-center">[[${message}]]</div>
+		<!--<div th:if="${message != null}"
+			class="alert alert-success text-center">[[${message}]]</div>-->
 
 		<div>
 
-			<div th:replace="fragments :: search_form('/categories/page/1')"></div>
+			<div th:replace="fragments :: search_form_and_message('/categories/page/1')"></div>
 
 			<!-- Table -->
 			<div class="table-responsive full-details">
@@ -35,13 +35,15 @@
 						<tr>
 							<th>ID</th>
 							<th>Category Image</th>
-							<th><a class="text-white"
+							<!--<th><a class="text-white"
 								th:href="${keyword} != null ?
             @{|/categories/page/${currentPage}?sortDir=${reverseSortDir}&keyword=${keyword}|} :
             @{|/categories/page/${currentPage}?sortDir=${reverseSortDir}|}">
 									Category Name </a> <span
 								th:class="${reverseSortDir == 'desc' ? 'fas fa-sort-up' : 'fas fa-sort-down'}"
-								class="text-white"></span></th>
+								class="text-white"></span></th>-->
+								<th th:replace="fragments :: column_link('/categories','name', 'Category Name', 'none')"/>
+								
 							<th class="hideable-column">Alias</th>
 							<th>Enabled</th>
 							<th></th>
@@ -56,10 +58,15 @@
 							<td class="hideable-column">[[${cat.alias}]]</td>
 
 							<td>
-								<div th:replace="fragments :: category_status"></div>
+								<!--<div th:replace="fragments :: category_status"></div>-->
+								<div th:replace="fragments :: status( ${cat.enabled},'Category', '/categories/' + ${cat.id})"></div>
 							</td>
 							<td>
-								<div th:replace="fragments :: category_actions"></div>
+							    <div th:replace="fragments :: edit('category','/categories/edit/' + ${cat.id})"></div>
+								<!--<div th:replace="fragments :: category_actions"></div>-->
+								
+								&nbsp;
+								 <div th:replace="fragments :: delete('category',${cat.id},'/categories/delete/' + ${cat.id},${!cat.hasChildren})"></div>
 							</td>
 
 						</tr>
@@ -75,9 +82,13 @@
 					<div class="col-8">
 						<div>[[${cat.name}]]</div>
 						<div class="mt-2">
-						<div th:replace="fragments :: category_status"></div>
+						<!--<div th:replace="fragments :: category_status"></div>-->
+						<div th:replace="fragments :: status( ${cat.enabled},'Category', '/categories/' + ${cat.id})"></div>
 						&nbsp;
-						<div th:replace="fragments :: category_actions"></div>
+						<div th:replace="fragments :: edit('category','/categories/edit/' + ${cat.id})"></div>	
+						<!--<div th:replace="fragments :: category_actions"></div>-->
+						&nbsp;
+						<div th:replace="fragments :: delete('category',${cat.id},'/categories/delete/' + ${cat.id},${!cat.hasChildren})"></div>
 						</div>
 					</div>
 					<div>&nbsp;</div>
