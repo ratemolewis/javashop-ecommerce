@@ -38,7 +38,9 @@
 				<tbody>
 					<tr th:each="brand : ${listBrands}">
 						<td>[[${brand.id}]]</td>
-						<td></td>
+						<td>
+							<img th:src="@{${brand.logoPath}}" style="width:100px" class="image-fluid">
+						</td>
 						<td>[[${brand.name}]]</td>
 						<td>
 							<th:block  th:each=" cat : ${brand.categories}">
@@ -47,9 +49,9 @@
 						
 						</td>
 						<td>
-							<div th:replace="fragments :: edit('brand','/brands/edit' + ${brand.id})"></div>
+							<div th:replace="fragments :: edit('brand','/brands/edit/' + ${brand.id})"></div>
 							&nbsp;
-							<div th:replace="fragments :: delete('brand',${brand.id},'/brands/delete' + ${brand.id},true)"></div>
+							<div th:replace="fragments :: delete('brand',${brand.id},'/brands/delete/' + ${brand.id},true)"></div>
 						</td>
 					</tr>
 				</tbody>
