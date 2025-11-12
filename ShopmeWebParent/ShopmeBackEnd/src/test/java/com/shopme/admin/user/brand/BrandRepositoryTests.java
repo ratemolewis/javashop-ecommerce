@@ -1,4 +1,4 @@
-package com.shopme.admin.user;
+package com.shopme.admin.user.brand;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
@@ -28,7 +28,7 @@ public class BrandRepositoryTests {
 	@Test
 	public void testCreateBrand1() {
 		Category laptops = new Category(6);
-		Brand accer = new Brand("accer");
+		Brand accer = new Brand("accer Ltd");
 		accer.getCategories().add(laptops);
 		
 		Brand savedBrand = repo.save(accer);
