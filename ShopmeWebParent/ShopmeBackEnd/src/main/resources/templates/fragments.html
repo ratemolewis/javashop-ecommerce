@@ -82,7 +82,7 @@
 
 	<th th:fragment="column_link(moduleURL,fieldName, ColumnLabel, removeTag)"
 		th:remove="${removeTag}"><a class="text-white"
-		th:href="@{${moduleURL} + '/page/' + ${currentPage} + '?sortField='+ ${fieldName} +'&sortDir=' + ${sortField != fieldName ? sortDir : reverseSortDir} + ${keyword != null ? '&keyword=' + keyword : ''} }">
+		th:href="@{${moduleURL} + '/page/' + (${currentPage} != null ? ${currentPage} : 1)+ '?sortField='+ ${fieldName} +'&sortDir=' + ${sortField != fieldName ? sortDir : reverseSortDir} + ${keyword != null ? '&keyword=' + keyword : ''} }">
 			[[${ColumnLabel}]] </a> <span th:if="${sortField == fieldName}"
 		th:class="${sortDir == 'asc' ? 'fas fa-sort-up' : 'fas fa-sort-down'}"
 		class="text-white"></span></th>
@@ -102,7 +102,10 @@
 						</th>
 						-->
 	<a th:fragment="page_Link(moduleURL, pageNum, label)" class="page-link"
-		th:href="@{${moduleURL} + '/page/' + ${pageNum} + '?sortField=' + ${sortField} + '&sortDir=' + ${sortDir} + ${keyword != null ? '&keyword=' + keyword : ''}}">[[${label}]]
+		th:href="@{${moduleURL} + '/page/' + ${pageNum} 
+		+ '?sortField=' + ${sortField} 
+		+ '&sortDir=' + ${sortDir} + 
+		${keyword != null ? '&keyword=' + keyword : ''}}">[[${label}]]
 	</a>
 	<!-- 
 						<a class="page-link" th:href="@{'/users/page/1?sortField=' + ${sortField} + '&sortDir=' + ${sortDir} + ${keyword != null ? '&keyword=' + keyword : ''}}">First</a>
